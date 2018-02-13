@@ -1,5 +1,9 @@
 Welcome to the skytime wiki!
 
+
+***
+
+
 # skytime支持特性
 
 支持Windows/Linux平台，最小化单机系统设计
