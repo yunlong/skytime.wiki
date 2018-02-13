@@ -152,3 +152,26 @@ endif
 
 } __attribute__ ((packed)) push_msg_t;
 
+
+天擎客户端或skytime服务端ACK响应的报文格式
+
+ACK报文
+
+typedef struct {
+    unsigned int ack_seq ;          // 客户端响应给服务端的报文序列号
+
+    unsigned char msg_ver:4;        // 版本 当前版本为 1
+
+    unsigned char msg_type:3;       // 应答报文类型 [ 3：应答报文 ]
+
+    unsigned char svr_flag:1;       // server | client   [ 0: client, 1: server ]
+
+} __attribute__ ((packed)) ack_msg_t;
+
+客户端的主动通知报文
+
+客户端到服务端的通知报文 : Client -> Server  svr_flag: 0  msg_type: 最多为7种不同报文类型( 可能不够用,有必要修正一下，32或64较好一点 ）
+
+客户端主动发送的消息类型[ 010: 客户端发送的普通通知报文  100: 客户端发送的mid变更报文      011：客户端发送的ack报文 ]
+
+ACK应答报文 ：Client -> Server 或 Server -> Client
