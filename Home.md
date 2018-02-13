@@ -1,0 +1,20 @@
+Welcome to the skytime wiki!
+支持Windows/Linux平台，最小化单机系统设计
+支持dashboard可视化监控网内在线长连接状态及消息推送统计
+支持长连接10W+(windows虚拟机8 core, 32G memory)
+
+基于consistent hash按房间(缺省10个房间)散列终端长连接
+支持网内终端全网广播
+支持按房间号向网内终端推送消息(本质上是发布者/订阅者模型 publisher/subscriber, 类似于订阅各个频道)
+支持单点(按终端mid, 一个或多个mid)定向推送消息
+加入ACK超时重传功能
+支持IP LIMIT
+支持graceful shutdown
+支持telnet
+
+TO DO LIST :
+
+支持级联，提取下级网内终端在线状态监控统计
+根据当前广播流量大小，做相应的traffic_limit限制
+支持基于TLS 数据传输支持TLS  wss://example.com:8080/wss
+支持接入etcd/zookeeper
