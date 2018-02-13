@@ -99,9 +99,8 @@ detect_peer_interval	定时探活客户端在线状态	1800
 
 app_server_ip	应用服务器IP	127.0.0.1
 
+# API接口行为定义及通讯报文
 
-API及通讯报文
-API接口行为定义
 长连接服务提供，服务端调用，推送数据
 全网广播API(POST方法): /api/broadcast_all
 curl -i -d "HELLO" http://127.0.0.1:8000/api/broadcast_all
@@ -110,5 +109,6 @@ curl -i -d "HELLO" http://127.0.0.1:8000/api/broadcast_all
 curl -i -d "{\"peers\":\"57953659-5D9C-AC4A-DA1E-4C5C72E0CD66\", \"br_msg\": \"asdfasdfasdsdfgsdfhgdfgsddfgsdfg\"}" http://127.0.0.1:8000/api/broadcast_peers
 
 服务端提供，长连接调用，跟新终端状态
+
 客户端下线 127.0.0.1:port/api/client_offline.json 
 客户端上线 127.0.0.1:port/api/client_online.json
