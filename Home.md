@@ -1,5 +1,6 @@
 Welcome to the skytime wiki!
 
+skytime支持特性
 支持Windows/Linux平台，最小化单机系统设计
 支持dashboard可视化监控网内在线长连接状态及消息推送统计
 支持长连接10W+(windows虚拟机8 core, 32G memory)
