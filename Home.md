@@ -122,21 +122,27 @@ curl -i -d "{\"peers\":\"57953659-5D9C-AC4A-DA1E-4C5C72E0CD66\", \"br_msg\": \"a
 数据帧报文
 
 typedef struct {
-
-    unsigned int ack_seq ;       // 本次报文响应序列编号
-    unsigned char msg_ver:4;     // 版本 当前版本为 1
+   // 本次报文响应序列编号
+    unsigned int ack_seq ; 
+   // 版本 当前版本为 1
+    unsigned char msg_ver:4;     
 
 #ifdef SKT_VER 1.0
-    unsigned char msg_type:3;    // 推送消息类型[ 000: 广播  001: 定向推给mid列表  010: 客户端发送的通知报文 100: 刷新mid报文] 
+   // 推送消息类型[ 000: 广播  001: 定向推给mid列表  010: 客户端发送的通知报文 100: 刷新mid报文] 
+    unsigned char msg_type:3;    
     unsigned char svr_flag:1;    // server | client   [ 0: client, 1: server ]
 #else
+
     unsigned char reserved:4     // 保留
     unsigned char msg_type:7;    // 推送消息类型[ 000: 广播  001: 定向推给mid列表  010: 客户端发送的通知报文 100: 刷新mid报文] 
+
     unsigned char svr_flag:1;    // server | client   [ 0: client, 1: server ]
 #endif
 
-    unsigned int  body_len;      // 正文大小       
+    unsigned int  body_len;      // 正文大小  
+     
     char body[];                 // 正文内容
+
 
 } __attribute__ ((packed)) push_msg_t;
 
