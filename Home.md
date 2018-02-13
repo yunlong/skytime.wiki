@@ -21,3 +21,21 @@ TO DO LIST :
 根据当前广播流量大小，做相应的traffic_limit限制
 支持基于TLS 数据传输支持TLS  wss://example.com:8080/wss
 支持接入etcd/zookeeper
+
+# skytime配置文件config.ini
+
+product=skytime
+listen_addr=:8000
+max_room_limit=10
+max_conn_limit=100000
+max_ping_interval=-1
+enable_web_console=1
+enable_ack_rto=1
+enable_graceful=1
+enable_verbose_log=1
+max_retry_ttl=8
+max_wait_ttl=64
+client_ip_limit=127.0.0.1 10.18.240.0/24 10.18.31.0/24 10.186.112.39
+console_ip_limit=127.0.0.1 10.18.31.0/24 10.18.240.0/24
+detect_peer_interval=10
+app_server_ip=10.18.31.121
