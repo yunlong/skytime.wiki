@@ -134,7 +134,9 @@ typedef struct {
 #else
 
     unsigned char reserved:4     // 保留
-    unsigned char msg_type:7;    // 推送消息类型[ 000: 广播  001: 定向推给mid列表  010: 客户端发送的通知报文 100: 刷新mid报文] 
+   
+    推送消息类型[ 000: 广播  001: 定向推给mid列表  010: 客户端发送的通知报文 100: 刷新mid报文] 
+    unsigned char msg_type:7;   
 
     unsigned char svr_flag:1;    // server | client   [ 0: client, 1: server ]
 #endif
