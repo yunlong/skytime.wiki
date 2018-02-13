@@ -158,6 +158,7 @@ endif
 ACK报文
 
 typedef struct {
+
     unsigned int ack_seq ;          // 客户端响应给服务端的报文序列号
 
     unsigned char msg_ver:4;        // 版本 当前版本为 1
