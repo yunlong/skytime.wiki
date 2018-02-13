@@ -157,7 +157,7 @@ endif
 } __attribute__ ((packed)) push_msg_t;
 
 
-天擎客户端或skytime服务端ACK响应的报文格式
+客户端或skytime服务端ACK响应的报文格式
 
 ACK报文
 
