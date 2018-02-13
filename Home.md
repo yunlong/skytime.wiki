@@ -61,18 +61,31 @@ app_server_ip=10.18.31.121
 
 配置项	说明	缺省值
 product	产品名称	skytime
+
 listen_addr	监听地址即端口	:8000
+
 max_room_limit	最大内部分组限制	100
+
 max_conn_limit	最大链接限制	100000
+
 max_ping_interval	最大保活包间隔周期	54
+
 enable_web_console	启用dashboard	0
+
 enable_ack_rto	启用ack超时重传	1
+
 enable_graceful	启用graceful shutdown	1
+
 enable_verbose_log	启用冗余日志输出	0
+
 max_retry_ttl	最大超时重传时间间隔	8
+
 max_wait_ttl	最大超时重传等待时间	64
+
 client_ip_limit	客户端IP限制列表	0.0.0.0
+
 console_ip_limit	控制台IP限制列表	127.0.0.1
+
 detect_peer_interval	定时探活客户端在线状态	1800
+
 app_server_ip	应用服务器IP	127.0.0.1
-Edit
