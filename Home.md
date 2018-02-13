@@ -99,7 +99,7 @@ detect_peer_interval	定时探活客户端在线状态	1800
 
 app_server_ip	应用服务器IP	127.0.0.1
 
-# API接口行为定义及通讯报文
+# API接口行为定义
 
 长连接服务提供，服务端调用，推送数据
 全网广播API(POST方法): /api/broadcast_all
@@ -112,3 +112,31 @@ curl -i -d "{\"peers\":\"57953659-5D9C-AC4A-DA1E-4C5C72E0CD66\", \"br_msg\": \"a
 
 客户端下线 127.0.0.1:port/api/client_offline.json 
 客户端上线 127.0.0.1:port/api/client_online.json
+
+# 通讯报文
+
+客户端接收到的推送报文或skytime服务端接收到的客户端通知报文格式
+服务端到客户端的推送报文 : Server -> Client svr_flag: 1 msg_type: 最多为7种不同报文类型（可能不够用,有必要修正一下，32或64较好一点 ）
+服务端主动推送的消息类型[ 000: 广播 001: 定向推给mid列表 011：服务端发送ack报文 100: 刷新mid报文]
+
+数据帧报文
+
+typedef struct {
+
+    unsigned int ack_seq ;       // 本次报文响应序列编号
+    unsigned char msg_ver:4;     // 版本 当前版本为 1
+
+#ifdef SKT_VER 1.0
+    unsigned char msg_type:3;    // 推送消息类型[ 000: 广播  001: 定向推给mid列表  010: 客户端发送的通知报文 100: 刷新mid报文] 
+    unsigned char svr_flag:1;    // server | client   [ 0: client, 1: server ]
+#else
+    unsigned char reserved:4     // 保留
+    unsigned char msg_type:7;    // 推送消息类型[ 000: 广播  001: 定向推给mid列表  010: 客户端发送的通知报文 100: 刷新mid报文] 
+    unsigned char svr_flag:1;    // server | client   [ 0: client, 1: server ]
+#endif
+
+    unsigned int  body_len;      // 正文大小       
+    char body[];                 // 正文内容
+
+} __attribute__ ((packed)) push_msg_t;
+
